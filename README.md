@@ -21,12 +21,16 @@ Developers:
 
 ## Installation and Usage
 
+### Requirements
+* C#: dotnet v.7.0.x.
+* Python: python v.3.10.x.
+
 ### For C# generator:
 ```
 cd tools/cs_generator/
 cp -r ../../models/<modelname>/ models/
 cd scripts
-.\run.sh <modelname>
+./run.sh <modelname>
 ```
 
 ### For Python generator:
@@ -34,7 +38,7 @@ cd scripts
 cd tools/py_generator/
 cp -r ../../models/<modelname>/ models/
 cd scripts
-.\run.sh <modelname>
+./run.sh <modelname>
 ```
 
 In both cases, the generated application located in the subdirectory `output` with the same name as `<modelname>`.
