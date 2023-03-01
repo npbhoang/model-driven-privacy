@@ -1,0 +1,20 @@
+{
+  "userClass": "userprofile",
+  "roles": [
+    {
+      "name": "Normal"
+    }
+  ],
+  "defaultRole": "Normal",
+  "policy": [
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "userprofile",
+        "attribute": "name"
+      },
+      "auth": "true"
+    }
+  ]
+}

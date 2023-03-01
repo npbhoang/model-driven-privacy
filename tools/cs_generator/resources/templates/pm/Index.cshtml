@@ -1,0 +1,64 @@
+﻿@model IEnumerable<{{projectname}}.Models.Policy>
+
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+
+@{
+    ViewData["Title"] = "Collect Consent";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <h1>Privacy declared policy</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>If @(item.desc), then we will use your @(item.data) information for the purpose of @Html.DisplayFor(modelItem => item.purpose.name).</td>
+                    <td>
+                        @if (item.disabled)
+                        {
+                           <input type="submit" checked disabled value="x">
+                        }
+                        else
+                        {
+                            @if (item.decision)
+                            {
+                               @using (Html.BeginForm("Reject", "CollectConsent",
+                               new { policy = item }, FormMethod.Post))
+                                {
+                                    <input type="submit" checked value="x">
+                                }
+                            }
+                            else
+                            {
+                                @using (Html.BeginForm("Accept", "CollectConsent",
+                                new { policy = item }, FormMethod.Post))
+                                {
+                                    <input type="submit" value=" ">
+                                }
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <form class="form-inline" asp-controller="CollectConsent">
+        <button class="btn btn-primary px-3" type="submit" asp-action="Return"> Return </button>
+    </form>
+}
+
+

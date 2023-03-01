@@ -1,0 +1,63 @@
+{
+  "personalData": [ "User", "Follow" ],
+  "purposes": [
+    {
+      "name": "DisplayPublicTimeline",
+      "endpoints": [
+        {
+          "class": "User",
+          "met": "public_timeline"
+        }
+      ],
+      "includes": []
+    },
+    {
+      "name": "GenerateRelevantMarketingEntities",
+      "endpoints": [],
+      "includes": [
+        "DisplayPublicTimeline"
+      ]
+    },
+    {
+      "name": "DisplayRelevantPosts",
+      "endpoints": [],
+      "includes": [
+        "DisplayPublicTimeline"
+      ]
+    }
+  ],
+  "policy": [
+    {
+      "purpose": "GenerateRelevantMarketingEntities",
+      "action": "read",
+      "resources": [
+        {
+          "class": "User",
+          "attribute": "gender"
+        },
+        {
+          "class": "User",
+          "attribute": "age"
+        }
+      ],
+      "constraint": {
+        "ocl": "true",
+        "desc": "true"
+      }
+    },
+    {
+      "purpose": "DisplayPublicTimeline",
+      "action": "read",
+      "resources": [
+        {
+          "class": "User",
+          "ends": "follows"
+        }
+      ],
+      "constraint": {
+        "ocl": "true",
+        "desc": "true"
+      }
+    }
+  ]
+}

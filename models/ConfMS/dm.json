@@ -1,0 +1,96 @@
+[
+	{
+		"class": "Paper",
+		"attributes": [
+			{
+				"name": "title",
+				"type": "String"
+			},
+			{
+				"name": "year",
+				"type": "Integer"
+			},
+			{
+				"name": "published",
+				"type": "Boolean"
+			}
+		],
+		"methods": [
+			{
+				"name": "publish",
+				"desc": "Publish the paper"
+			},
+			{
+				"name": "assignReviewer",
+				"desc": "Assign reviewer to the paper"
+			}
+		]
+	},
+	{
+		"class": "Researcher",
+		"attributes": [
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "student",
+				"type": "Boolean"
+			}
+		],
+		"methods": [
+			{
+				"name": "recommendPapers",
+				"desc": "Recommend papers to the researcher"
+			}
+		]
+	},
+	{
+		"class": "authorship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "authors",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "papers",
+				"target": "Paper",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "advisorship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "advisers",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "students",
+				"target": "Researcher",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "reviewship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "reviewers",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "reviews",
+				"target": "Paper",
+				"mult": "*"
+			}
+		]
+	}
+]

@@ -21,7 +21,20 @@ Developers:
 
 ## Installation and Usage
 
-### For C#:
+### For C# generator:
+```
+cd cs_generator
+cp models\<foldername> models\
+cd scripts
+.\run.sh <foldername>
+```
 
-Requirements:
-* :
+### For Python generator:
+```
+cd py_generator
+cp models\<foldername> models\
+cd scripts
+.\run.sh <foldername>
+```
+
+In both cases, the generated application located in the subdirectory `output` with the same name as <foldername>.

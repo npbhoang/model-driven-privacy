@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block title %}
+  {% if request.endpoint == 'public_timeline' %}
+    Public Timeline
+  {% elif request.endpoint == 'user_timeline' %}
+    {{ profile_user[1] }}'s Timeline
+  {% else %}
+    My Timeline
+  {% endif %}
+{% endblock %}
+{% block body %}
+  <h2>{{ self.title() }}</h2>
+  {% if g.user %}
+    {% if request.endpoint == 'user_timeline' %}
+      <div class="followstatus">
+      {% if g.user[0] == profile_user[0] %}
+        This is you!
+      {% elif followed %}
+        You are currently following this user.
+        <a class="unfollow" href="{{ url_for('unfollow_user', username=profile_user[1])
+          }}">Unfollow user</a>.
+      {% else %}
+        You are not yet following this user.
+        <a class="follow" href="{{ url_for('follow_user', username=profile_user[1])
+          }}">Follow user</a>.
+      {% endif %}
+      </div>
+    {% elif request.endpoint == 'timeline' %}
+      <div class="twitbox">
+        <h3>What's on your mind {{ g.user[1] }}?</h3>
+        <form action="{{ url_for('add_message') }}" method="post">
+          <p><input type="text" name="text" size="60"><!--
+          --><input type="submit" value="Share">
+        </form>
+      </div>
+    {% endif %}
+  {% endif %}
+  <ul class="messages">
+    <li class=ad><p>
+      <strong><a href="{{ ad['link'] }}">{{ ad['title'] }}</a></strong>
+      {{ ad['text'] }}
+      <small>&mdash; MiniTwit Ad</small>
+    </p></li>
+  {% for message in messages %}
+    <li><p> <!-- Removed Gravatar -->
+      <strong><a href="{{ url_for('user_timeline', username=message[5])
+      }}">{{ message[5] }}</a></strong>
+      {{ message[2] }}
+      <small>&mdash; {{ message[3]|datetimeformat }}</small>
+  {% else %}
+    <li><em>There's no message so far.</em>
+  {% endfor %}
+  </ul>
+{% endblock %}
