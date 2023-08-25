@@ -1,0 +1,59 @@
+﻿@model ConfMS.Models.PublishPaperViewModel
+
+@{
+    ViewData["Title"] = "Publish Paper";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="text-center mb-4">
+                <h2>Publish Paper</h2>
+            </div>
+
+            <form id="publishForm" asp-action="PublishPaper" method="post">
+                <div class="form-group">
+                    <label for="Title">Title:</label>
+                    <input type="text" class="form-control" id="Title" name="Title" value="@Model.Title">
+                </div>
+                <div class="form-group mt-3">
+                    <label for="Year">Year:</label>
+                    <input type="number" class="form-control" id="Year" name="Year" value="@Model.Year">
+                </div>
+                <div class="form-group mt-3">
+                    <label for="CoauthorIds">Coauthors:</label>
+                    @foreach (var researcher in Model.AllResearchers)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="coauthor_@researcher.Id" name="CoauthorIds" value="@researcher.Id">
+                            <label class="form-check-label" for="coauthor_@researcher.Id">@researcher.Id</label>
+                        </div>
+                    }
+                </div>
+                <!-- Add more form fields as needed -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Attach event handler to the form submission
+            $("#publishForm").submit(function(event) {
+                // Prevent the default form submission behavior
+                event.preventDefault();
+
+                // Display a confirmation dialog
+                if (confirm("Are you sure you want to publish the paper?")) {
+                    // If confirmed, proceed with the form submission
+                    $(this).unbind("submit").submit();
+                }
+            });
+        });
+    </script>
+}

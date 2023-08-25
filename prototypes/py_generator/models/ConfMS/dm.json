@@ -1,0 +1,110 @@
+[
+	{
+		"class": "Paper",
+		"attributes": [
+			{
+				"name": "title",
+				"type": "String"
+			},
+			{
+				"name": "year",
+				"type": "Integer"
+			},
+			{
+				"name": "published",
+				"type": "Boolean"
+			}
+		],
+		"methods": [
+			{
+				"name": "publish",
+				"desc": "Publish the paper",
+				"params": []
+			},
+			{
+				"name": "assignReviewer",
+				"desc": "Assign reviewer to the paper",
+				"params": [
+					{
+						"name": "researcher",
+						"type": "Researcher",
+						"desc": "the assigned researcher that reviews the paper"
+					}
+				]
+			}
+		]
+	},
+	{
+		"class": "Researcher",
+		"attributes": [
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "student",
+				"type": "Boolean"
+			}
+		],
+		"methods": [
+			{
+				"name": "recommendPapers",
+				"desc": "Recommend papers to the researcher",
+				"params": [
+				],
+				"return": {
+					"type": "List<Paper>",
+					"desc": "the list of recommended papers"
+				}
+			}
+		]
+	},
+	{
+		"class": "Authorship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "authors",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "papers",
+				"target": "Paper",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "Advisorship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "advisers",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "students",
+				"target": "Researcher",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "Reviewship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "reviewers",
+				"target": "Researcher",
+				"mult": "*"
+			},
+			{
+				"name": "reviews",
+				"target": "Paper",
+				"mult": "*"
+			}
+		]
+	}
+]

@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Symbols LinesOfCode="4787" PostSharpLinesOfCode="0" EnhancedTypesCount="5" SchemaVersion="1" PostSharpVersion="2023.0.7.0" xmlns="http://schemas.postsharp.org/2.0/symbols">
+  <Class Class="#1=T:[PostSharp]PostSharp.Serialization.PSerializableAttribute">
+    <Instance Declaration="#2=T:[ConfMS]ConfMS.Security.SecuredAttribute" Id="2c4c0fb000008005">
+      <Target />
+    </Instance>
+    <Instance Declaration="#3=T:[ConfMS]ConfMS.Security.SecuredEndMethod" Id="2c4c0fb000008006">
+      <Target />
+    </Instance>
+    <Instance Declaration="#4=T:[ConfMS]ConfMS.Security.SecuredMethod" Id="2c4c0fb000008007">
+      <Target />
+    </Instance>
+  </Class>
+  <Class Class="#2">
+    <Instance Declaration="#5=P:[ConfMS]ConfMS.Models.Paper::title()" Id="2c4c0fb000008008">
+      <Target LinesAvoided="4" Tags="premium">
+        <JoinPoint Advised="#6=M:[ConfMS]ConfMS.Models.Paper::get_title()" Description="#7=Intercepted by advice OnGetValue" Semantic="Getter" Ordinal="0" />
+        <JoinPoint Advised="#8=M:[ConfMS]ConfMS.Models.Paper::set_title(System.String)" Description="#9=Intercepted by advice OnSetValue" Semantic="Setter" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#10=P:[ConfMS]ConfMS.Models.Paper::year()" Id="2c4c0fb000008009">
+      <Target LinesAvoided="4" Tags="premium">
+        <JoinPoint Advised="#11=M:[ConfMS]ConfMS.Models.Paper::get_year()" Description="#7" Semantic="Getter" Ordinal="2" />
+        <JoinPoint Advised="#12=M:[ConfMS]ConfMS.Models.Paper::set_year(System.Nullable{System.Int64})" Description="#9" Semantic="Setter" Ordinal="3" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#13=P:[ConfMS]ConfMS.Models.Paper::published()" Id="2c4c0fb00000800a">
+      <Target LinesAvoided="4" Tags="premium">
+        <JoinPoint Advised="#14=M:[ConfMS]ConfMS.Models.Paper::get_published()" Description="#7" Semantic="Getter" Ordinal="4" />
+        <JoinPoint Advised="#15=M:[ConfMS]ConfMS.Models.Paper::set_published(System.Nullable{System.Boolean})" Description="#9" Semantic="Setter" Ordinal="5" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#16=P:[ConfMS]ConfMS.Models.Researcher::name()" Id="2c4c0fb00000800b">
+      <Target LinesAvoided="4" Tags="premium">
+        <JoinPoint Advised="#17=M:[ConfMS]ConfMS.Models.Researcher::get_name()" Description="#7" Semantic="Getter" Ordinal="16" />
+        <JoinPoint Advised="#18=M:[ConfMS]ConfMS.Models.Researcher::set_name(System.String)" Description="#9" Semantic="Setter" Ordinal="17" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#19=P:[ConfMS]ConfMS.Models.Researcher::student()" Id="2c4c0fb00000800c">
+      <Target LinesAvoided="4" Tags="premium">
+        <JoinPoint Advised="#20=M:[ConfMS]ConfMS.Models.Researcher::get_student()" Description="#7" Semantic="Getter" Ordinal="18" />
+        <JoinPoint Advised="#21=M:[ConfMS]ConfMS.Models.Researcher::set_student(System.Nullable{System.Boolean})" Description="#9" Semantic="Setter" Ordinal="19" />
+      </Target>
+    </Instance>
+  </Class>
+  <Class Class="#3">
+    <Instance Declaration="#22=M:[ConfMS]ConfMS.Models.Paper::authors()" Id="2c4c0fb00000800d">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23=Wrapped by advice(s) OnEntry, OnExit" Ordinal="6" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#24=M:[ConfMS]ConfMS.Models.Paper::Addauthors([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb00000800e">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="7" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#25=M:[ConfMS]ConfMS.Models.Paper::Removeauthors([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb00000800f">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="8" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#26=M:[ConfMS]ConfMS.Models.Paper::reviewers()" Id="2c4c0fb000008010">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="9" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#27=M:[ConfMS]ConfMS.Models.Paper::Addreviewers([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb000008011">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="10" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#28=M:[ConfMS]ConfMS.Models.Paper::Removereviewers([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb000008012">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="11" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#29=M:[ConfMS]ConfMS.Models.Researcher::papers()" Id="2c4c0fb000008013">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="20" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#30=M:[ConfMS]ConfMS.Models.Researcher::Addpapers([ConfMS]ConfMS.Models.Paper)" Id="2c4c0fb000008014">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="21" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#31=M:[ConfMS]ConfMS.Models.Researcher::Removepapers([ConfMS]ConfMS.Models.Paper)" Id="2c4c0fb000008015">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="22" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#32=M:[ConfMS]ConfMS.Models.Researcher::students()" Id="2c4c0fb000008016">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="23" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#33=M:[ConfMS]ConfMS.Models.Researcher::Addstudents([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb000008017">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="24" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#34=M:[ConfMS]ConfMS.Models.Researcher::Removestudents([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb000008018">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="25" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#35=M:[ConfMS]ConfMS.Models.Researcher::advisers()" Id="2c4c0fb000008019">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="26" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#36=M:[ConfMS]ConfMS.Models.Researcher::Addadvisers([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb00000801a">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="27" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#37=M:[ConfMS]ConfMS.Models.Researcher::Removeadvisers([ConfMS]ConfMS.Models.Researcher)" Id="2c4c0fb00000801b">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="28" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#38=M:[ConfMS]ConfMS.Models.Researcher::reviews()" Id="2c4c0fb00000801c">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="29" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#39=M:[ConfMS]ConfMS.Models.Researcher::Addreviews([ConfMS]ConfMS.Models.Paper)" Id="2c4c0fb00000801d">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="30" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#40=M:[ConfMS]ConfMS.Models.Researcher::Removereviews([ConfMS]ConfMS.Models.Paper)" Id="2c4c0fb00000801e">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="31" />
+      </Target>
+    </Instance>
+  </Class>
+  <Class Class="#4">
+    <Instance Declaration="#41=M:[ConfMS]ConfMS.Models.Paper::publish([ConfMS]ConfMS.Models.PublishPaperViewModel)" Id="2c4c0fb097163722">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="12" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#42=M:[ConfMS]ConfMS.Models.Paper::assignReviewer(System.Collections.Generic.List{System.Int32})" Id="2c4c0fb0b5805216">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="13" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#43=M:[ConfMS]ConfMS.Models.Paper::Create()" Id="2c4c0fb00000801f">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="14" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#44=M:[ConfMS]ConfMS.Models.Paper::Delete()" Id="2c4c0fb000008020">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="15" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#45=M:[ConfMS]ConfMS.Models.Researcher::recommendPapers()" Id="2c4c0fb09cc223ef">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="32" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#46=M:[ConfMS]ConfMS.Models.Researcher::Create()" Id="2c4c0fb000008021">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="33" />
+      </Target>
+    </Instance>
+    <Instance Declaration="#47=M:[ConfMS]ConfMS.Models.Researcher::Delete()" Id="2c4c0fb000008022">
+      <Target LinesAvoided="4">
+        <JoinPoint Description="#23" Ordinal="34" />
+      </Target>
+    </Instance>
+  </Class>
+  <Annotation Target="#48=M:[ConfMS]ConfMS.Security.SecuredAttribute::OnGetValue(PostSharp.Aspects.LocationInterceptionArgs)" Arguments="#49=2" Description="#50=PostSharp estimates that 2 lines of code are saved every time this advice is applied. Use the [LinesOfCodeAvoided] attribute on the aspect or specify the LinesOfCodeAvoided property on the advice attribute to override this value." />
+  <Annotation Target="#51=M:[ConfMS]ConfMS.Security.SecuredAttribute::OnSetValue(PostSharp.Aspects.LocationInterceptionArgs)" Arguments="#49" Description="#50" />
+  <Annotation Target="#52=M:[ConfMS]ConfMS.Security.SecuredEndMethod::OnEntry(PostSharp.Aspects.MethodExecutionArgs)" Arguments="#49" Description="#50" />
+  <Annotation Target="#53=M:[ConfMS]ConfMS.Security.SecuredEndMethod::OnExit(PostSharp.Aspects.MethodExecutionArgs)" Arguments="#49" Description="#50" />
+  <Annotation Target="#54=M:[ConfMS]ConfMS.Security.SecuredMethod::OnEntry(PostSharp.Aspects.MethodExecutionArgs)" Arguments="#49" Description="#50" />
+  <Annotation Target="#55=M:[ConfMS]ConfMS.Security.SecuredMethod::OnExit(PostSharp.Aspects.MethodExecutionArgs)" Arguments="#49" Description="#50" />
+</Symbols>

@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage{booktabs}
+
+\newcommand{\p}[1]{\mathsf{#1}}
+\newcommand{\confms}{\texttt{ConfMS}}
+
+\begin{document}
+
+
+\title{Experiment on Model-Driven Privacy: Development Effort}
+
+\author{Anonymous Author(s)}
+
+\maketitle
+
+This experiment corresponds to the experiment described in \emph{Section~8.3 RQ2: Development effort} of the manuscript.
+We focus on the \confms\ application for this study.
+The generated table includes the number of lines of code (LoC) of the \confms\ models, 
+the generated artifacts, as well as code snippets that needs to be manually implemented to the artifacts to make the application functional.
+We report on two prototypes, implemented in C\# and Python, respectively.
+
+\begin{table}[htp]
+    \centering
+    \small
+    \vspace{2ex}
+    % https://tex.stackexchange.com/questions/282884/how-to-make-a-two-column-table-entry-closer-to-the-center-of-the-table
+    \begin{tabular}{l @{\qquad} l @{\qquad} l @{\qquad} l}
+      \toprule
+      \confms{} implementations & \multicolumn{2}{l}{\;\;\;\;\;\# LoC} & Total \\
+      \midrule
+      & $\p{.json}$ & - & \\
+      \midrule
+      \textbf{Data model} & [!loc.DMJSON!] & - & [!loc.DMJSON!] \\
+      \textbf{Security model} & [!loc.SMJSON!] & - & [!loc.SMJSON!] \\ 
+      \textbf{Privacy model} & [!loc.PMJSON!] & - & [!loc.PMJSON!] \\
+      \midrule
+      & $\p{.cs}$ & $\p{.cshtml}$ & \\
+      \midrule
+      \texttt{\textbf{ConfMS-asp}} & [!loc.TotalImplementedCS!] & [!loc.TotalImplementedRazor!] & [!loc.TotalImplementedCS|int + loc.TotalImplementedRazor !] \\
+      a) Generated artifacts & [!loc.TotalCS!] & [!loc.TotalRazor!] & [!loc.TotalCS|int + loc.TotalRazor !] \\
+      \quad a.1) Classes \& method stubs & [!loc.ClassesCS!] & [!loc.ClassesRazor!] & [!loc.ClassesCS|int + loc.ClassesRazor !] \\
+      \quad a.2) Authentication & - & - & - \\
+      \quad a.3) EM for Security & [!loc.SecurityEMCS!] & [!loc.SecurityEMRazor!] & [!loc.SecurityEMCS|int + loc.SecurityEMRazor !] \\
+      \quad a.4) EM for Privacy & [!loc.PrivacyEMCS!] & [!loc.PrivacyEMRazor!] & [!loc.PrivacyEMCS|int + loc.PrivacyEMRazor !] \\
+      \quad a.5) Consent collection & [!loc.ConsentCollectionCS!] & [!loc.ConsentCollectionRazor!] & [!loc.ConsentCollectionCS|int + loc.ConsentCollectionRazor !] \\
+      \quad a.6) Purpose tracking & [!loc.PurposeTrackingCS!] & [!loc.PurposeTrackingRazor!] & [!loc.PurposeTrackingCS|int + loc.PurposeTrackingRazor !] \\
+      \quad a.7) Others & [!loc.OthersCS!] & [!loc.OthersRazor!] & [!loc.OthersCS|int + loc.OthersRazor !] \\
+      b) Manually implemented & [!loc.TotalImplementedCS|int - loc.TotalCS !] & [!loc.TotalImplementedRazor|int - loc.TotalRazor !] & [!loc.TotalImplementedCS|int - loc.TotalCS + loc.TotalImplementedRazor|int - loc.TotalRazor !] \\
+      \midrule
+      & $\p{.py}$ & $\p{.html}$ & \\
+      \midrule
+      \texttt{\textbf{ConfMS-flask}} & [!loc.TotalImplementedPython!] & [!loc.TotalImplementedHTML!] & [!loc.TotalImplementedPython|int + loc.TotalImplementedHTML!] \\
+      a) Generated artifacts & [!loc.TotalPython!] & [!loc.TotalHTML!] & [!loc.TotalPython|int + loc.TotalHTML !] \\
+      \quad a.1) Classes \& method stubs & [!loc.ClassesPython|int - 105 !] & [!loc.ClassesHTML!] & [!loc.ClassesPython|int - 105 + loc.ClassesHTML !] \\
+      \quad a.2) Authentication & - & - & - \\
+      \quad a.3) EM for Security & [!loc.SecurityEMPython!] & [!loc.SecurityEMHTML!] & [!loc.SecurityEMPython|int + loc.SecurityEMHTML !] \\
+      \quad a.4) EM for Privacy & [!loc.PrivacyEMPython!] & [!loc.PrivacyEMHTML!] & [!loc.PrivacyEMPython|int + loc.PrivacyEMHTML !] \\
+      \quad a.5) Consent collection & 105 & [!loc.ConsentCollectionHTML!] & [!loc.ConsentCollectionPython|int + loc.ConsentCollectionHTML !] \\
+      \quad a.6) Purpose tracking & 63 & 0 & 63 \\
+      \quad a.7) Others & [!loc.OthersPython|int - 63 !] & [!loc.OthersHTML!] & [!loc.OthersPython|int + loc.OthersHTML - 63 !] \\
+      b) Manually implemented & [!loc.TotalImplementedPython|int - loc.TotalPython!] & [!loc.TotalImplementedHTML|int - loc.TotalHTML!] & [!loc.TotalImplementedPython|int - loc.TotalPython + loc.TotalImplementedHTML|int - loc.TotalHTML!] \\
+    \bottomrule
+  \end{tabular}
+  \vspace{2ex}
+  \caption{\# LoC of the ConfMS (EM = enforcement mechanism)}
+    \label{tab:loc}
+    \vspace{-5ex}
+  \end{table}
+  \newpage
+ 
+  \end{document}

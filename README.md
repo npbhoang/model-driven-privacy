@@ -1,44 +1,77 @@
 # Model-driven Privacy
 
-This repository contains tools and evaluation artifacts for the manuscript "Model-driven Privacy".
+## Paper
 
-Developers:
-* Anonymous authors
+    Model-driven Privacy
+    Anonymous Author(s)
+    In: Proc. Priv. Enhancing Technol. 2024(1)
 
-## Structure
+## Artifact materials
 
-* `tools`: prototypes of our model-driven approach.
-  * `cs_generator` is our model-to-code generator targeting C# programming language.
-  * `py_generator` is our model-to-code generator targeting Python programming language.
-* `models`: consists of models (data models, security models, privacy models) for different applications.
-  * `ConfMS`: models of the conference management system application.
-  * `Hipaa`: models of the health record manager application.
-  * `MiniTwitPlus`: models of the social networking application.
-* `artifacts`: consists of baseline artifacts
-  * `minitwitplus` contains the baseline, unsecure implementation of [Minitwit](https://github.com/Viasat/minitwit) with simple function for generating and displaying advertisements on timeline.
-  * `minitwitplus-manual` is `minitwitplus` with security and privacy enforcement, but manually implemented.
-  * `hipaa-jacqueline` is the health record manager application taken from [Jacqueline/Jeeves](https://github.com/jeanqasaur/jeeves), (from Yang et. al., 2016).
+This repository is structed as follows:
+* `prototypes`:
+  * `cs_generator` is the prototype of our model-driven privacy approach targeting C#.
+    * `config` stores some global configurations for running the prototype.
+    * `models` includes different models of the different domains
+      * `ConfMS`: a Conference Management System,
+      * `Hipaa`: a Health Record Manager, and
+      * `MiniTwitPlus`: a Social Networking Platform.
+    * `resources` contains the template that will be used to generate the application.
+    * `output` contains the generated applications.
+    * `scripts` stores the scripts to run the model-to-code generation.
+  * `py_generator` is the prototype of our model-driven privacy approach targeting Python (similar structured as `cs_generator`).
+* `case_studies`:
+  * `baseline` contains the complete implementation of different applications.
+    * `ConfMS`: a Conference Management System (our approach, C#)
+    * `hipaa`: a Health Record Manager ([Jacqueline/Jeeves](https://people.seas.harvard.edu/~chong/pubs/pldi16-jacqueline.pdf), Python)
+    * `hipaa_flask`: a Health Record Manager (our approach, Python)
+    * `minitwitplus`: a baseline implementation of a Social Networking Platform (no security/privacy enforcement, Python)
+    * `minitwitplus_secured`: a Social Networking Platform (with security/privacy enforcement, implemented manually, Python)
+    * `minitwitplus_flask`: a Social Networking Platform (our approach, Python)
+  * `drivers` contains different test drivers for different applications in `baseline`.
+    * `baseline_minitwitplus.py` corresponds to `minitwitplus`
+    * `flask_hipaa.py` corresponds to `minitwitplus`
+    * `flask_secured_minitwitplus.py` corresponds to `minitwitplus_flask`
+    * `jacqueline_hipaa` corresponds to `hipaa`
+    * `secured_minitwitplus.py` corresponds to `minitwitplus_secured`
+  * `output` contains the generated reports from different tests.
 
-## Installation and Usage
+## Usage
 
-### Requirements
-* C#: dotnet v.7.0.x.
-* Python: python v.3.10.x.
+### For running the prototypes in `prototypes`:
 
-### For C# generator:
+#### For C#:
+From the main directory, 
 ```
-cd tools/cs_generator/
-cp -r ../../models/<modelname>/ models/
-cd scripts
-./run.sh <modelname>
+cd prototypes/prototypes/cs_generator/scripts
+./run.sh project-name
+```
+where `project-name` must also be a `models` sub-directory contains the required three models (data, security and privacy model).
+
+To run the project, from the main directory,
+```
+cd prototypes/prototypes/cs_generator/output/project-name
+dotnet run
 ```
 
-### For Python generator:
+#### For Python:
+From the main directory, 
 ```
-cd tools/py_generator/
-cp -r ../../models/<modelname>/ models/
-cd scripts
-./run.sh <modelname>
+cd prototypes/prototypes/py_generator/scripts
+./run.sh project-name
+```
+where `project-name` must also be a `models` sub-directory contains the required three models (data, security and privacy model).
+
+To run the project, from the main directory,
+```
+cd prototypes/prototypes/py_generator/output/project-name
+flask --app app.py run --host=0.0.0.0
 ```
 
-In both cases, the generated application located in the subdirectory `output` with the same name as `<modelname>`.
+### For running the tests in `case_studies`:
+From the main directory, 
+```
+cd case_studies/
+python3 scripts.py i
+```
+where `i` is the experiment number (i.e., `2` for Experiment 2, `3` for Experiment 3).

@@ -1,1 +1,0 @@
-This is where the application is generated and stored.

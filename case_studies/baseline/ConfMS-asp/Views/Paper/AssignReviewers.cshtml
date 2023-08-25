@@ -1,0 +1,65 @@
+﻿@model ConfMS.Models.AssignReviewersViewModel
+
+@{
+    ViewData["Title"] = "Assign Reviewers";
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="text-center mb-4">
+                <h2>Assign Reviewers</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="paperDropdown" class="form-label">Select Paper:</label>
+                <select class="form-select" id="paperDropdown">
+                    <option value="">Select a Paper</option>
+                    @foreach (var paper in Model.UnpublishedPapers)
+                    {
+                        <option value="@paper.Id">@paper.title</option>
+                    }
+                </select>
+            </div>
+
+            <div class="candidates-list">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#paperDropdown").on("change", function () {
+                var selectedPaperId = $(this).val();
+                if (selectedPaperId) {
+                    // Perform AJAX request to fetch candidates based on the selected paper
+                    $.get("/Paper/GetCandidates", { paperId: selectedPaperId }, function (data) {
+                        $(".candidates-list").html(data);
+                    });
+                } else {
+                    $(".candidates-list").html(""); // Clear the list when no paper is selected
+                }
+            });
+        });
+
+        $(".candidates-list").on("click", ".select-candidate-btn", function () {
+            var candidateId = $(this).data("candidate-id");
+            var selectedPaperId = $("#paperDropdown").val();
+            // Perform AJAX request to select reviewers based on the candidateId
+            $.post("/Paper/SelectReviewers", { candidateIds: [candidateId], paperId: selectedPaperId }, function (data) {
+                if (data.success) {
+                    alert(data.message); // Display success message
+                    // Reload the page with the currently selected paper's ID
+                    $.get("/Paper/GetCandidates", { paperId: selectedPaperId }, function (data) {
+                        $(".candidates-list").html(data);
+                    });
+                } else {
+                    alert("Error selecting reviewers. Please try again.");
+                }
+            });
+        });
+    </script>
+}

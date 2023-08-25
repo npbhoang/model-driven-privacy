@@ -1,0 +1,410 @@
+[
+	{
+		"class": "userprofile",
+		"attributes": [
+			{
+				"name": "email",
+				"type": "String"
+			},
+			{
+				"name": "profiletype",
+				"type": "Integer"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			}
+		],
+		"methods": [
+			{
+				"name": "index",
+				"desc": "view all records of individuals"
+			}
+		]
+	},
+	{
+		"class": "individual",
+		"attributes": [
+			{
+				"name": "firstname",
+				"type": "String"
+			},
+			{
+				"name": "lastname",
+				"type": "String"
+			},
+			{
+				"name": "email",
+				"type": "String"
+			},
+			{
+				"name": "birthdate",
+				"type": "Integer"
+			},
+			{
+				"name": "sex",
+				"type": "String"
+			},
+			{
+				"name": "ssn",
+				"type": "String"
+			},
+			{
+				"name": "telephonenumber",
+				"type": "String"
+			},
+			{
+				"name": "faxnumber",
+				"type": "String"
+			},
+			{
+				"name": "driverlicensenumber",
+				"type": "String"
+			},
+			{
+				"name": "employer",
+				"type": "String"
+			},
+			{
+				"name": "religiousaffiliation",
+				"type": "String"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "personalrepresentative",
+		"attributes": [
+			{
+				"name": "parent",
+				"type": "Boolean"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "dependent",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "depend",
+				"target": "personalrepresentative",
+				"mult": "1"
+			},
+			{
+				"name": "dependents",
+				"target": "individual",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "representative",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "represent",
+				"target": "personalrepresentative",
+				"mult": "1"
+			},
+			{
+				"name": "representee",
+				"target": "individual",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "individualprofile",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "individual",
+				"target": "individual",
+				"mult": "1"
+			},
+			{
+				"name": "profile",
+				"target": "userprofile",
+				"mult": "1"
+			}
+		]
+	},
+	{
+		"class": "address",
+		"attributes": [
+			{
+				"name": "street",
+				"type": "String"
+			},
+			{
+				"name": "city",
+				"type": "String"
+			},
+			{
+				"name": "state",
+				"type": "String"
+			},
+			{
+				"name": "zipcode",
+				"type": "String"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "individualaddress",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "individual",
+				"target": "Individual",
+				"mult": "*"
+			},
+			{
+				"name": "address",
+				"target": "Address",
+				"mult": "1"
+			}
+		]
+	},
+	{
+		"class": "hospitalvisit",
+		"attributes": [
+			{
+				"name": "date_admitted",
+				"type": "Integer"
+			},
+			{
+				"name": "location",
+				"type": "String"
+			},
+			{
+				"name": "condition",
+				"type": "String"
+			},
+			{
+				"name": "date_released",
+				"type": "Integer"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "coveredentity",
+		"attributes": [
+			{
+				"name": "ein",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "patientship",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "individual",
+				"target": "individual",
+				"mult": "1"
+			},
+			{
+				"name": "hospitalvisit",
+				"target": "hospitalvisit",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "informationtransferset",
+		"attributes": [],
+		"methods": []
+	},
+	{
+		"class": "diagnosis",
+		"attributes": [
+			{
+				"name": "manifestation",
+				"type": "String"
+			},
+			{
+				"name": "diagnosis",
+				"type": "String"
+			},
+			{
+				"name": "date_regcognized",
+				"type": "Integer"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "individualdiagnosis",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "individual",
+				"target": "Individual",
+				"mult": "1"
+			},
+			{
+				"name": "diagnosis",
+				"target": "Diagnosis",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "diagnosistransfer",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "informationtransferset",
+				"target": "informationtransferset",
+				"mult": "1"
+			},
+			{
+				"name": "diagnosis",
+				"target": "diagnosis",
+				"mult": "1"
+			}
+		]
+	},
+	{
+		"class": "treatment",
+		"attributes": [
+			{
+				"name": "service",
+				"type": "String"
+			},
+			{
+				"name": "dateperformed",
+				"type": "Integer"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "individualtreatment",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "individual",
+				"target": "individual",
+				"mult": "1"
+			},
+			{
+				"name": "treatment",
+				"target": "treatment",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "treatmenttransfer",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "informationtransferset",
+				"target": "informationtransferset",
+				"mult": "1"
+			},
+			{
+				"name": "treatment",
+				"target": "treatment",
+				"mult": "1"
+			}
+		]
+	},
+	{
+		"class": "hospitalcoveredentity",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "cover",
+				"target": "hospitalvisit",
+				"mult": "*"
+			},
+			{
+				"name": "coveredentity",
+				"target": "coveredentity",
+				"mult": "1"
+			}
+		]
+	},
+	{
+		"class": "transaction",
+		"attributes": [
+			{
+				"name": "standard",
+				"type": "String"
+			},
+			{
+				"name": "daterequested",
+				"type": "Integer"
+			},
+			{
+				"name": "dateresponded",
+				"type": "Integer"
+			},
+			{
+				"name": "purpose",
+				"type": "String"
+			}
+		],
+		"methods": []
+	},
+	{
+		"class": "firstcoveredparty",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "firstparty",
+				"target": "coveredentity",
+				"mult": "1"
+			},
+			{
+				"name": "firstcoveredtransaction",
+				"target": "transaction",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "secondcveredparty",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "secondparty",
+				"target": "coveredentity",
+				"mult": "1"
+			},
+			{
+				"name": "secondcoveredtransaction",
+				"target": "transaction",
+				"mult": "*"
+			}
+		]
+	},
+	{
+		"class": "individualcoveredentity",
+		"isAssociation": true,
+		"ends": [
+			{
+				"name": "entity",
+				"target": "coveredentity",
+				"mult": "*"
+			},
+			{
+				"name": "individual",
+				"target": "individual",
+				"mult": "*"
+			}
+		]
+	}
+]

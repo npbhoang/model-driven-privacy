@@ -1,0 +1,31 @@
+{
+  "personalData": [ "individual" ],
+  "purposes": [
+    {
+      "name": "Indexing",
+      "endpoints": [
+        {
+          "class": "userprofile",
+          "met": "index"
+        }
+      ],
+      "includes": []
+    }
+  ],
+  "policy": [
+    {
+      "purpose": "Indexing",
+      "action": "read",
+      "resources": [
+        {
+          "class": "individual",
+          "attribute": "firstname"
+        }
+      ],
+      "constraint": {
+        "ocl": "true",
+        "desc": "true"
+      }
+    }
+  ]
+}

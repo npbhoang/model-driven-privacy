@@ -1,0 +1,23 @@
+﻿@model ConfMS.Models.RecommendationPapersViewModel
+
+@{
+    ViewData["Title"] = "Recommend Papers";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Optional layout
+}
+
+<div class="container mt-4">
+    <div class="text-center">
+        <h2>Recommended Papers</h2>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <ul class="list-group">
+                @foreach (var paper in Model.RecommendedPapers)
+                {
+                    <li class="list-group-item">@paper.title, @paper.year</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

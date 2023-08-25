@@ -1,0 +1,36 @@
+{% extends 'backable.html' %}
+
+{% block content %}
+{% if noAssignment %}
+<h5 class="card-header">There is no new manuscripts to assign!</h5>
+{% else %}
+<div class="card-header">Assign manuscript to reviewers</div>
+<div class="card-body">
+    <p>Title: {{manuscript.title}}</p>
+    <p>Year: {{manuscript.year}}</p>
+    <div style="overflow: scroll; height: 222px;">
+        <table id="attendeesTbl" class="table table-striped table-bordered table-hover table-sm table-responsive" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in candidates %}
+                <tr>
+                    <td>{{ c.username }}</td>
+                    <td>
+                        <a href="{{ url_for('assign', rid=c.id, pid=manuscript.id) }}">
+                            <input type="submit" value="Assign" class="btn btn-secondary">
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,35 @@
+﻿<div class="card mt-4">
+    <div class="card-body">
+        <h4 class="card-title">Candidates with Conflicts</h4>
+        @if (Model.candidatesWithConflicts.Count > 0)
+        {
+            <ul class="list-group">
+                @foreach (var candidate in Model.candidatesWithConflicts)
+                {
+                    <il class="list-group-item">
+                        @candidate.name
+                    </il>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No conflicting researchers found.</p>
+        }
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h4 class="card-title">Selecting Candidates</h4>
+        <div class="list-group">
+        @foreach (var candidate in Model.selectingCandidates)
+        {
+            <button type="button" class="list-group-item list-group-item-action select-candidate-btn"
+                    data-candidate-id="@candidate.Id">
+                @candidate.name
+            </button>
+        }
+        </div>
+    </div>
+</div>

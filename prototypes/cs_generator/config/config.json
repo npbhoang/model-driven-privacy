@@ -1,0 +1,14 @@
+{
+  "Visitor": {
+    "Name": "Visitor",
+    "UserID": "B22698B8-42A2-4115-9631-1C2D1E2AC5F7",
+    "RoleID": "2301D884-221A-4E7D-B509-0113DCC043E1",
+    "Password": "secret"
+  },
+  "Security": {
+    "ContactEmail": "security@email.com"
+  },
+  "Privacy": {
+    "ContactEmail": "privacy@email.com"
+  }
+}

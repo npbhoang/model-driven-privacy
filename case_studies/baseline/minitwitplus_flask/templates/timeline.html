@@ -1,0 +1,71 @@
+{% extends "template.html" %}
+
+<div class="card-body">
+
+    {% block title %}
+    {% if request.endpoint == 'public_timeline' %}
+    Public Timeline
+    {% elif request.endpoint == 'user_timeline' and not is_current %}
+    {{ profile_user.username }}'s Timeline
+    {% else %}
+    My Timeline
+    {% endif %}
+    {% endblock %}
+
+    {% block main %}
+    <h2>{{ self.title() }}</h2>
+    {% if current_user.is_authenticated %}
+    {% if request.endpoint == 'user_timeline' %}
+    <div class="followstatus">
+        {% if is_current %}
+        This is you!
+        {% elif followed %}
+        You are currently following this user.
+        <a class="unfollow" href="{{ url_for('unfollow', username=profile_user.username) }}">Unfollow user</a>.
+        {% else %}
+        You are not yet following this user.
+        <a class="follow" href="{{ url_for('follow', username=profile_user.username) }}">Follow user</a>.
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if is_current %}
+    <div class="twitbox">
+        <h3>What's on your mind {{ current_user.username }}?</h3>
+        <form action="{{ url_for('add_message') }}" method="post">
+            <p>
+                <input type="text" name="text" size="60">
+                <!--
+                -->
+                <input type="submit" value="Share">
+        </form>
+    </div>
+    {% endif %}
+    {% endif %}
+    <ul class="messages">
+        <li class=ad>
+            <p>
+                <strong><a href="{{ ad['link'] }}">{{ ad['title'] }}</a></strong>
+                {{ ad['text'] }}
+                <small>&mdash; MiniTwit Ad</small>
+            </p>
+        </li>
+        {% for message in messages %}
+        <li>
+            <p>
+                <!-- Removed Gravatar -->
+                <strong>
+                    <a href="{{ url_for('user_timeline', username=message.author[0].username) }}">
+                        {{ message.author[0].username }}
+                    </a>
+                </strong>
+                {{ message.text }}
+                <small>&mdash; {{ message.pub_date }}</small>
+                {% else %}
+        <li>
+            <em>There's no message so far.</em>
+            {% endfor %}
+    </ul>
+    {% endblock %}
+
+
+</div>

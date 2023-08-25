@@ -1,0 +1,27 @@
+
+{% extends 'backable.html' %}
+
+{% block content %}
+<div class="card-header">Recommended papers</div>
+<div class="card-body">
+    <div style="overflow: scroll; height: 222px;">
+        <table id="attendeesTbl" class="table table-striped table-bordered table-hover table-sm table-responsive" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in papers %}
+                <tr>
+                    <td>{{ p.title }}</td>
+                    <td>{{ p.year }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

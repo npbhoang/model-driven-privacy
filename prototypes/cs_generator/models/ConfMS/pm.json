@@ -1,0 +1,97 @@
+{
+  "personalData": [
+    "Researcher"
+  ],
+  "purposes": [
+    {
+      "name": "PublishPaper",
+      "endpoints": [
+        {
+          "class": "Paper",
+          "met": "publish"
+        }
+      ],
+      "includes": []
+    },
+    {
+      "name": "AssignReviewer",
+      "endpoints": [
+        {
+          "class": "Paper",
+          "met": "assignReviewer"
+        }
+      ],
+      "includes": []
+    },
+    {
+      "name": "RecommendPapers",
+      "endpoints": [
+        {
+          "class": "Researcher",
+          "met": "recommendPapers"
+        }
+      ],
+      "includes": []
+    }
+  ],
+  "policy": [
+    {
+      "purpose": "AssignReviewer",
+      "action": "read",
+      "resources": [
+        {
+          "class": "Researcher",
+          "ends": "authors"
+        },
+        {
+          "class": "Researcher",
+          "attribute": "name"
+        },
+        {
+          "class": "Researcher",
+          "ends": "advisers"
+        },
+        {
+          "class": "Researcher",
+          "ends": "reviews"
+        }
+      ],
+      "constraint": {
+        "ocl": "true",
+        "desc": "true"
+      }
+    },
+    {
+      "purpose": "PublishPaper",
+      "action": "read",
+      "resources": [
+        {
+          "class": "Researcher",
+          "attribute": "name"
+        }
+      ],
+      "constraint": {
+        "ocl": "true",
+        "desc": "true"
+      }
+    },
+    {
+      "purpose": "RecommendPapers",
+      "action": "read",
+      "resources": [
+        {
+          "class": "Researcher",
+          "ends": "authors"
+        },
+        {
+          "class": "Researcher",
+          "attribute": "name"
+        }
+      ],
+      "constraint": {
+        "ocl": "self.student",
+        "desc": "you are a student"
+      }
+    }
+  ]
+}

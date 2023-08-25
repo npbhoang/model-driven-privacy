@@ -1,0 +1,118 @@
+{
+  "userClass": "User",
+  "roles": [
+    {
+      "name": "RegUser"
+    }
+  ],
+  "defaultRole":  "RegUser",
+  "policy": [
+    {
+      "role": "RegUser",
+      "action": "create",
+      "resource": {
+        "class": "Message"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "update",
+      "resource": {
+        "class": "Message",
+        "ends": "author"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "update",
+      "resource": {
+        "class": "Message",
+        "attribute": "pub_date"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "update",
+      "resource": {
+        "class": "Message",
+        "attribute": "text"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "add",
+      "resource": {
+        "class": "User",
+        "ends": "follows"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "add",
+      "resource": {
+        "class": "User",
+        "ends": "followers"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "remove",
+      "resource": {
+        "class": "User",
+        "ends": "follows"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "remove",
+      "resource": {
+        "class": "User",
+        "ends": "followers"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "read",
+      "resource": {
+        "class": "Message",
+        "ends": "author"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "read",
+      "resource": {
+        "class": "Message",
+        "attribute": "pub_date"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "read",
+      "resource": {
+        "class": "Message",
+        "attribute": "text"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "RegUser",
+      "action": "read",
+      "resource": {
+        "class": "User",
+        "ends": "follows"
+      },
+      "auth": "true"
+    }
+  ]
+}

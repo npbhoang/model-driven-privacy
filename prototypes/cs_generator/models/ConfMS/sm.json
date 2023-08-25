@@ -1,0 +1,145 @@
+{
+  "userClass": "Researcher",
+  "roles": [
+    {
+      "name": "Chair",
+      "extends": [ "PC" ]
+    },
+    {
+      "name": "PC",
+      "extends": [ "Normal" ]
+    },
+    {
+      "name": "Normal"
+    }
+  ],
+  "defaultRole": "Normal",
+  "policy": [
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Researcher",
+        "attribute": "name"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "create",
+      "resource": {
+        "class": "Paper"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "execute",
+      "resource": {
+        "class": "Paper",
+        "method": "publish"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "update",
+      "resource": {
+        "class": "Paper",
+        "attribute": "title"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "update",
+      "resource": {
+        "class": "Paper",
+        "attribute": "year"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "add",
+      "resource": {
+        "class": "Paper",
+        "ends": "authors"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Paper",
+        "attribute": "title"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Paper",
+        "ends": "authors"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Researcher",
+        "ends": "papers"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Paper",
+        "ends": "reviewers"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "read",
+      "resource": {
+        "class": "Paper",
+        "attribute": "year"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "execute",
+      "resource": {
+        "class": "Paper",
+        "method": "assignReviewer"
+      },
+      "auth": "true"
+    },
+    {
+      "role": "Normal",
+      "action": "add",
+      "resource": {
+        "class": "Paper",
+        "ends": "reviewers"
+      },
+      "auth": "true"
+    },
+
+    {
+      "role": "Normal",
+      "action": "execute",
+      "resource": {
+        "class": "Researcher",
+        "method": "recommendPapers"
+      },
+      "auth": "true"
+    }
+  ]
+}
