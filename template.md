@@ -21,7 +21,7 @@ Docker (version 24.0.5, build ced0996) is used to encapsulate the necessary envi
 
 ### Hardware Requirements
 No specific hardware requirements are required.
-All expriments were run on 11th Gen Intel(R) Core(TM) i5-11300H CPU with 16 GB RAM.
+All experiments were run on 11th Gen Intel(R) Core(TM) i5-11300H CPU with 16 GB RAM.
 
 ### Software Requirements
 No specific software requirements are required.
@@ -64,7 +64,7 @@ docker run -it --rm your-image-name
 ```
 This creates a container from the specified image and starts it.
 
-The artifacts are located in the folder `\app` of the container. 
+The artifacts are located in the folder `app` of the container. 
 For more information about the structure of the repository artifacts, please review the README.md located in the same folder.
 
 ### Testing the Environment
@@ -97,7 +97,7 @@ This corresponds to the RQ2 in the paper (Section 8). We answer
 the research question in Section 8.3 in the paper.
 
 #### Main Result 3: Runtime overhead and scalability
-We demonstrate the overhead that our approach incurrs, as well as 
+We demonstrate the overhead that our approach incurs, as well as 
 its performance when subjected to an increasing workload.
 
 This corresponds to the RQ3, which we address in Section 8.4 in the 
@@ -177,7 +177,8 @@ The experiment report can be reproduced by running the following command in the 
 
 The resulting PDF files will be generated in the main directory of the container.
 
-The file `experiment1.pdf` contains the report for this experiment, which corresponds to `Table 2: Number of LoC of the ConfMS` in the paper.
+The file `experiment1.pdf` contains the report for this experiment, which corresponds to `Table 2: Number of LoC 
+of the ConfMS` in the paper.
 
 #### Experiment 3: Runtime overhead and scalability
 This experiment supports the Main Result 3 (Runtime overhead and scalability).
@@ -188,7 +189,9 @@ The experiment report can be reproduced by running the following command in the 
 ```
 The resulting PDF files will be generated in the main directory of the container.
 
-The files `experiment2.pdf` and `experiment3.pdf` contain the report for this experiment, which correspond to `Figure 5: Performance of different MiniTwit implementations` and `Figure 6: Performance of different Hipaa implementations`, respectively.
+The files `experiment2.pdf` and `experiment3.pdf` contain the report for this experiment, which correspond 
+to `Figure 5: Performance of different MiniTwit implementations` and `Figure 6: Performance of different Hipaa 
+implementations`, respectively.
 
 ## Limitations
 Our artifact does not include an OCL evaluator. We believe that this is an orthogonal 
