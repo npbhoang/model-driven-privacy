@@ -28,5 +28,8 @@ RUN pip3 install --no-cache-dir -r requirements3.txt
 RUN sed -i -e 's/\r$//' /app/prototypes/cs_generator/scripts/run.sh
 RUN chmod +x /app/prototypes/cs_generator/scripts/run.sh
 
+RUN sed -i -e 's/\r$//' /app/prototypes/py_generator/scripts/run.sh
+RUN chmod +x /app/prototypes/py_generator/scripts/run.sh
+
 RUN sed -i -e 's/\r$//' /app/experiments.sh
 RUN chmod +x /app/experiments.sh
