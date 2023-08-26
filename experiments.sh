@@ -1,8 +1,8 @@
 #!/bin/bash
 
-cd prototypes/cs_generator/scripts/
+cd /app/prototypes/cs_generator/scripts/
 ./run.sh ConfMS
-cd prototypes/py_generator/scripts/
+cd /app/prototypes/py_generator/scripts/
 ./run.sh ConfMS
 cd /app/
 python3 experiment1.py
