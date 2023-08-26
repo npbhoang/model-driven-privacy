@@ -22,12 +22,13 @@ This repository is structed as follows:
   * `py_generator` is the prototype of our model-driven privacy approach targeting Python (similar structured as `cs_generator`).
 * `case_studies`:
   * `baseline` contains the complete implementation of different applications.
-    * `ConfMS`: a Conference Management System (our approach, C#)
-    * `hipaa`: a Health Record Manager ([Jacqueline/Jeeves](https://people.seas.harvard.edu/~chong/pubs/pldi16-jacqueline.pdf), Python)
+    * `ConfMS-asp`: a Conference Management System (our approach, C#)
+    * `ConfMS-flask`: a Conference Management System (our approach, Python#)
     * `hipaa_flask`: a Health Record Manager (our approach, Python)
+    * `minitwitplus_flask`: a Social Networking Platform (our approach, Python)
+    * `hipaa`: a Health Record Manager ([Jacqueline/Jeeves](https://people.seas.harvard.edu/~chong/pubs/pldi16-jacqueline.pdf), Python)
     * `minitwitplus`: a baseline implementation of a Social Networking Platform (no security/privacy enforcement, Python)
     * `minitwitplus_secured`: a Social Networking Platform (with security/privacy enforcement, implemented manually, Python)
-    * `minitwitplus_flask`: a Social Networking Platform (our approach, Python)
   * `drivers` contains different test drivers for different applications in `baseline`.
     * `baseline_minitwitplus.py` corresponds to `minitwitplus`
     * `flask_hipaa.py` corresponds to `minitwitplus`
