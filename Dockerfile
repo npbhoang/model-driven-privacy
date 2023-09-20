@@ -19,6 +19,7 @@ COPY template.tex /app/
 COPY experiments.sh /app/
 
 # Install Python dependencies
+RUN apt-get update -y
 RUN apt-get install -y python2.7 python2.7-dev python-pip
 RUN pip2 install --no-cache-dir -r requirements2.txt
 

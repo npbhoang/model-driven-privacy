@@ -1,0 +1,1 @@
+Here stores the generated output of the benchmark.
