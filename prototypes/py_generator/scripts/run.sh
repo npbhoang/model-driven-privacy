@@ -12,8 +12,8 @@ cd ${PROJECTNAME}
 
 #Installing packages
 cp ../../scripts/requirements.txt . 
-# virtualenv -p python3 .venv
-# .venv/Scripts/activate.bat
+python3 -m venv .venv
+. .venv/bin/activate
 pip3 install -r requirements.txt
 
 # Generate all

@@ -23,7 +23,7 @@ RUN apt-get update -y
 RUN apt-get install -y python2.7 python2.7-dev python-pip
 RUN pip2 install --no-cache-dir -r requirements2.txt
 
-RUN apt-get install -y python3 python3-pip
+RUN apt-get install -y python3 python3-pip python3.10-venv
 RUN pip3 install --no-cache-dir -r requirements3.txt
 
 RUN sed -i -e 's/\r$//' /app/prototypes/cs_generator/scripts/run.sh
