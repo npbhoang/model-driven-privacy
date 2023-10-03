@@ -1,6 +1,6 @@
 [
 	{
-		"class": "userprofile",
+		"class": "Userprofile",
 		"attributes": [
 			{
 				"name": "email",
@@ -23,7 +23,7 @@
 		]
 	},
 	{
-		"class": "individual",
+		"class": "Individual",
 		"attributes": [
 			{
 				"name": "firstname",
@@ -73,7 +73,7 @@
 		"methods": []
 	},
 	{
-		"class": "personalrepresentative",
+		"class": "Personalrepresentative",
 		"attributes": [
 			{
 				"name": "parent",
@@ -83,55 +83,55 @@
 		"methods": []
 	},
 	{
-		"class": "dependent",
+		"class": "Dependent",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "depend",
-				"target": "personalrepresentative",
-				"mult": "1"
+				"target": "Personalrepresentative",
+				"mult": "*"
 			},
 			{
 				"name": "dependents",
-				"target": "individual",
+				"target": "Individual",
 				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "representative",
+		"class": "Representative",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "represent",
-				"target": "personalrepresentative",
-				"mult": "1"
+				"target": "Personalrepresentative",
+				"mult": "*"
 			},
 			{
 				"name": "representee",
-				"target": "individual",
+				"target": "Individual",
 				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "individualprofile",
+		"class": "Individualprofile",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "individual",
-				"target": "individual",
-				"mult": "1"
+				"target": "Individual",
+				"mult": "*"
 			},
 			{
 				"name": "profile",
-				"target": "userprofile",
-				"mult": "1"
+				"target": "Userprofile",
+				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "address",
+		"class": "Address",
 		"attributes": [
 			{
 				"name": "street",
@@ -153,7 +153,7 @@
 		"methods": []
 	},
 	{
-		"class": "individualaddress",
+		"class": "Individualaddress",
 		"isAssociation": true,
 		"ends": [
 			{
@@ -164,12 +164,12 @@
 			{
 				"name": "address",
 				"target": "Address",
-				"mult": "1"
+				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "hospitalvisit",
+		"class": "Hospitalvisit",
 		"attributes": [
 			{
 				"name": "date_admitted",
@@ -191,7 +191,7 @@
 		"methods": []
 	},
 	{
-		"class": "coveredentity",
+		"class": "Coveredentity",
 		"attributes": [
 			{
 				"name": "ein",
@@ -205,28 +205,28 @@
 		"methods": []
 	},
 	{
-		"class": "patientship",
+		"class": "Patientship",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "individual",
-				"target": "individual",
-				"mult": "1"
+				"target": "Individual",
+				"mult": "*"
 			},
 			{
 				"name": "hospitalvisit",
-				"target": "hospitalvisit",
+				"target": "Hospitalvisit",
 				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "informationtransferset",
+		"class": "Informationtransferset",
 		"attributes": [],
 		"methods": []
 	},
 	{
-		"class": "diagnosis",
+		"class": "Diagnosis",
 		"attributes": [
 			{
 				"name": "manifestation",
@@ -244,13 +244,13 @@
 		"methods": []
 	},
 	{
-		"class": "individualdiagnosis",
+		"class": "Individualdiagnosis",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "individual",
 				"target": "Individual",
-				"mult": "1"
+				"mult": "*"
 			},
 			{
 				"name": "diagnosis",
@@ -260,23 +260,23 @@
 		]
 	},
 	{
-		"class": "diagnosistransfer",
+		"class": "Diagnosistransfer",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "informationtransferset",
-				"target": "informationtransferset",
-				"mult": "1"
+				"target": "Informationtransferset",
+				"mult": "*"
 			},
 			{
 				"name": "diagnosis",
-				"target": "diagnosis",
-				"mult": "1"
+				"target": "Diagnosis",
+				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "treatment",
+		"class": "Treatment",
 		"attributes": [
 			{
 				"name": "service",
@@ -290,17 +290,17 @@
 		"methods": []
 	},
 	{
-		"class": "individualtreatment",
+		"class": "Individualtreatment",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "individual",
-				"target": "individual",
-				"mult": "1"
+				"target": "Individual",
+				"mult": "*"
 			},
 			{
 				"name": "treatment",
-				"target": "treatment",
+				"target": "Treatment",
 				"mult": "*"
 			}
 		]
@@ -311,13 +311,13 @@
 		"ends": [
 			{
 				"name": "informationtransferset",
-				"target": "informationtransferset",
-				"mult": "1"
+				"target": "Informationtransferset",
+				"mult": "*"
 			},
 			{
 				"name": "treatment",
-				"target": "treatment",
-				"mult": "1"
+				"target": "Treatment",
+				"mult": "*"
 			}
 		]
 	},
@@ -327,18 +327,18 @@
 		"ends": [
 			{
 				"name": "cover",
-				"target": "hospitalvisit",
+				"target": "Hospitalvisit",
 				"mult": "*"
 			},
 			{
 				"name": "coveredentity",
-				"target": "coveredentity",
-				"mult": "1"
+				"target": "Coveredentity",
+				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "transaction",
+		"class": "Transaction",
 		"attributes": [
 			{
 				"name": "standard",
@@ -360,49 +360,49 @@
 		"methods": []
 	},
 	{
-		"class": "firstcoveredparty",
+		"class": "Firstcoveredparty",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "firstparty",
-				"target": "coveredentity",
-				"mult": "1"
+				"target": "Coveredentity",
+				"mult": "*"
 			},
 			{
 				"name": "firstcoveredtransaction",
-				"target": "transaction",
+				"target": "Transaction",
 				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "secondcveredparty",
+		"class": "Secondcveredparty",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "secondparty",
-				"target": "coveredentity",
-				"mult": "1"
+				"target": "Coveredentity",
+				"mult": "*"
 			},
 			{
 				"name": "secondcoveredtransaction",
-				"target": "transaction",
+				"target": "Transaction",
 				"mult": "*"
 			}
 		]
 	},
 	{
-		"class": "individualcoveredentity",
+		"class": "Individualcoveredentity",
 		"isAssociation": true,
 		"ends": [
 			{
 				"name": "entity",
-				"target": "coveredentity",
+				"target": "Coveredentity",
 				"mult": "*"
 			},
 			{
 				"name": "individual",
-				"target": "individual",
+				"target": "Individual",
 				"mult": "*"
 			}
 		]

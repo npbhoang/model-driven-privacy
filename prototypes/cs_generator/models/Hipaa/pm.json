@@ -1,11 +1,11 @@
 {
-  "personalData": [ "individual" ],
+  "personalData": [ "Individual" ],
   "purposes": [
     {
       "name": "Indexing",
       "endpoints": [
         {
-          "class": "userprofile",
+          "class": "Userprofile",
           "met": "index"
         }
       ],
@@ -18,7 +18,7 @@
       "action": "read",
       "resources": [
         {
-          "class": "individual",
+          "class": "Individual",
           "attribute": "firstname"
         }
       ],

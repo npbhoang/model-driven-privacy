@@ -1,6 +1,6 @@
 [
 	{
-		"class": "User",
+		"class": "MiniTwitUser",
 		"attributes": [
 			{
 				"name": "email",
@@ -63,8 +63,8 @@
 		"ends": [
 			{
 				"name": "author",
-				"target": "User",
-				"mult": "1"
+				"target": "MiniTwitUser",
+				"mult": "*"
 			},
 			{
 				"name": "messages",
@@ -79,12 +79,12 @@
 		"ends": [
 			{
 				"name": "follows",
-				"target": "User",
+				"target": "MiniTwitUser",
 				"mult": "*"
 			},
 			{
 				"name": "followers",
-				"target": "User",
+				"target": "MiniTwitUser",
 				"mult": "*"
 			}
 		]

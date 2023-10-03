@@ -33,17 +33,17 @@ COMMANDS = [
         "testcmd": ["python3", "privacy_test.py", "flask_secured_minitwitplus", "-f", "output"],
         "testdir": "."
     },
-    {
-        "flag": "django", 
-        "servercmd": [
-            ["python2.7", "manage.py", "makemigrations"],
-            ["python2.7", "manage.py", "migrate"],
-            ["python2.7", "manage.py", "runserver"]
-        ],
-        "serverdir": "baseline/hipaa",
-        "testcmd": ["python3", "privacy_test.py", "jacqueline_hipaa", "-f", "output"],
-        "testdir": "."
-    },
+    # {
+    #     "flag": "django", 
+    #     "servercmd": [
+    #         ["python2.7", "manage.py", "makemigrations"],
+    #         ["python2.7", "manage.py", "migrate"],
+    #         ["python2.7", "manage.py", "runserver", "0.0.0.0:5000"]
+    #     ],
+    #     "serverdir": "baseline/hipaa",
+    #     "testcmd": ["python3", "privacy_test.py", "jacqueline_hipaa", "-f", "output"],
+    #     "testdir": "."
+    # },
     {
         "flag": "flask", 
         "servercmd": [
@@ -59,9 +59,9 @@ def stop_flask_server():
     print("Stopping flask server...")
     requests.get("http://127.0.0.1:5000/shutdown")  
 
-def stop_django_server():
-    print("Stopping django server...")
-    requests.get("http://127.0.0.1:8000/shutdown/")  
+# def stop_django_server():
+#     print("Stopping django server...")
+#     requests.get("http://127.0.0.1:8000/shutdown/")  
 
 def run_command(command, directory):
     process = subprocess.Popen(command, cwd=directory, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -97,7 +97,7 @@ def main(experiment):
             print("Running final command:", " ".join(final_command))
 
         import time
-        time.sleep(2)
+        time.sleep(10)
 
         with concurrent.futures.ThreadPoolExecutor() as executor:
             future_testcmd = executor.submit(run_command, iteration["testcmd"], iteration["testdir"])

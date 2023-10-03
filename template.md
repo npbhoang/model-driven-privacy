@@ -38,7 +38,8 @@ No specific software requirements are required.
 ## Environment
 
 ### Accessibility
-The artifacts can be downloaded from [Zenodo]().
+The artifacts can be downloaded from [Anonymous Github](https://anonymous.4open.science/r/model-driven-privacy-D2E3/artifacts.zip).
+For the sake of convenience, one can find in the repository the `artifacts.zip` file that contains the source code of the artifacts.
 
 ### Set up the environment
 
@@ -60,9 +61,12 @@ Replace `your-image-name` with a name of your choice for the image.
 
 Run the created Docker image by the following command:
 ```bash
-docker run -it --rm your-image-name
+docker run  -p 5000:5000 -it --rm your-image-name 
 ```
 This creates a container from the specified image and starts it.
+
+Note: `-p 5000:5000` binds the container's port to the host's port. Reconfigure the host's port number
+if you want to use another port.
 
 The artifacts are located in the folder `app` of the container. 
 For more information about the structure of the repository artifacts, please review the README.md located in the same folder.
@@ -142,13 +146,15 @@ Each entrypoint requires registering and logging in. If you create an account an
 log in, you can exercise the entrypoints. Each would state that it needs to be 
 implemented:
 
+```
 TODO: Implement the method stub
+```
 
 If you open the `output/ConfMS/app.py` file and modify publish entrypoint
-by replacing line 130 the line with
+by replacing line 127 the line with
 
 ```python
-current_user.name = "Peter"
+username = current_user.name
 ```
 
 and then stop (Ctrl+c) and start the application by navigating to 
@@ -159,12 +165,13 @@ flask --app app.py run --host=0.0.0.0
 ```
 In case you have not consented to the second declared purpose in 
 the privacy policy, navigating to the publish entrypoint reveals 
-that the action of updating a name of the researcher has been 
+that the action of reading a name of the researcher has been 
 prevented by the privacy enforcement mechanism.
 
 (You can navigate to the privacy policy, consent and re-try running
 the publish entrypoint)
 
+Note: If you decide to generate the same application from scratch, remember to clear the browser's cache as the browser would attempt to access the application using the authentication cookie from the previous session, which cause some internal server error.
 
 #### Experiment 2: Development effort
 This experiment supports the Main Result 2 (Development effort).
@@ -172,26 +179,42 @@ This experiment supports the Main Result 2 (Development effort).
 The experiment report can be reproduced by running the following command in the created Docker container.
 
 ```bash
-./experiments.sh
+./experiment2.sh
 ```
 
 The resulting PDF files will be generated in the main directory of the container.
 
-The file `experiment1.pdf` contains the report for this experiment, which corresponds to `Table 2: Number of LoC 
-of the ConfMS` in the paper.
+The file `experiment2.pdf` contains the report for this experiment, which corresponds to `Table 2: Number of LoC of the ConfMS` in the paper.
 
 #### Experiment 3: Runtime overhead and scalability
 This experiment supports the Main Result 3 (Runtime overhead and scalability).
 
-The experiment report can be reproduced by running the following command in the created Docker container.
+The experiment report can be reproduced by the following two steps:
+
+##### First step, run the experiment for the Hipaa application implemented by Jacqueline in Django framework.
+To do so, first open a terminal inside the container and run 
 ```
-./experiments.sh
+./hipaa-server.sh
 ```
+Once the server is up, open another container terminal and run
+```
+./hipaa-client.sh
+```
+The result of this experiment will be stored and used in the second step.
+
+Note: Running this experiment may take some time (3-5 minutes) 
+and one can ignore the LaTex complilation error at the end of the test in the client terminal.
+
+##### Second step, run the following command in the created Docker container.
+```
+./experiment3.sh
+```
+This would run the experiment for the other applications implemented in Flask.
+
 The resulting PDF files will be generated in the main directory of the container.
 
-The files `experiment2.pdf` and `experiment3.pdf` contain the report for this experiment, which correspond 
-to `Figure 5: Performance of different MiniTwit implementations` and `Figure 6: Performance of different Hipaa 
-implementations`, respectively.
+The files `experiment3a.pdf` and `experiment3b.pdf` contain the report for this experiment, which correspond 
+to `Figure 5: Performance of different MiniTwit implementations` and `Figure 6: Performance of different Hipaa implementations`, respectively.
 
 ## Limitations
 Our artifact does not include an OCL evaluator. We believe that this is an orthogonal 
@@ -204,4 +227,3 @@ Nevertheless, the obtained numbers should lead the reviewer to draw the same con
 as we have in Section 8.
 
 We plan to synchronize the numbers in the final version of the paper.
-

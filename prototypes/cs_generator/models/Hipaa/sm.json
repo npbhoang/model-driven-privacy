@@ -1,5 +1,5 @@
 {
-  "userClass": "userprofile",
+  "userClass": "Userprofile",
   "roles": [
     {
       "name": "Normal"
@@ -11,7 +11,7 @@
       "role": "Normal",
       "action": "read",
       "resource": {
-        "class": "userprofile",
+        "class": "Userprofile",
         "attribute": "name"
       },
       "auth": "true"

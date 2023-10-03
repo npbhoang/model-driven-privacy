@@ -1,6 +1,7 @@
 import subprocess
 from jinja2 import Environment, FileSystemLoader
 import os
+import json
 
 def get_loc_count(folder_path, language):
     command = f'cloc --quiet --sum-one --include-lang={language} {folder_path}'
@@ -121,21 +122,52 @@ def evaluate_py(log_counts):
     return loc_counts
 
 def evaluate_models(loc_counts):
-    languages = ["JSON"]
+    
+    # the size of data model
+    # by summing the number of defined sorts, attributes, methods, and associations
+    try: 
+        with open(f'prototypes/cs_generator/models/{PROJECT_NAME}/dm.json', 'r') as file: 
+            data = json.load(file) 
+            loc_counts["DMJSON"] = calculate_dm_sum(data) 
+    except FileNotFoundError: 
+        loc_counts["DMJSON"] = 0
+    # a security models size is the size of its permission assignment relation
+    try: 
+        with open(f'prototypes/cs_generator/models/{PROJECT_NAME}/sm.json', 'r') as file: 
+            data = json.load(file) 
+            loc_counts["SMJSON"] = calculate_sm_sum(data) 
+    except FileNotFoundError: 
+        loc_counts["SMJSON"] = 0
+    # a privacy models size is the sum of the number of declared and actual purposes  
+    try: 
+        with open(f'prototypes/cs_generator/models/{PROJECT_NAME}/pm.json', 'r') as file: 
+            data = json.load(file) 
+            loc_counts["PMJSON"] = calculate_pm_sum(data) 
+    except FileNotFoundError: 
+        loc_counts["PMJSON"] = 0
 
-    folders = ["dm.json", "sm.json", "pm.json"]
-
-    types = [
-        "DM",
-        "SM",
-        "PM"
-    ]
-
-    for l in languages:
-        for i,f in enumerate(folders):
-            loc = get_loc_count(f"prototypes/cs_generator/models/{PROJECT_NAME}/{f}",l)
-            loc_counts[f"{types[i]}{l}"] = loc
     return loc_counts
+
+def calculate_dm_sum(json_data): 
+    num_classes = len(json_data) 
+    num_attributes = sum(len(cls.get("attributes", [])) for cls in json_data) 
+    num_methods = sum(len(cls.get("methods", [])) for cls in json_data) 
+    return num_classes + num_attributes + num_methods 
+
+def calculate_sm_sum(json_data): 
+    if "policy" in json_data:
+        return len(json_data["policy"])
+    else:
+        return 0    
+    
+def calculate_pm_sum(json_data): 
+    declared_purposes = 0
+    actual_purposes = 0
+    if "purposes" in json_data:
+        declared_purposes = len(json_data["purposes"])
+    if "policy" in json_data:
+        actual_purposes = len(json_data["policy"])
+    return declared_purposes + actual_purposes
 
 def evaluate_py_implemented(log_counts):
     languages = ["Python", "HTML"]
@@ -152,10 +184,10 @@ def render_and_compile(loc_counts):
     template = env.get_template('template.tex')
     rendered_tex = template.render(loc=loc_counts)
 
-    with open('experiment1.tex', 'w') as tex_file:
+    with open('experiment2.tex', 'w') as tex_file:
         tex_file.write(rendered_tex)
 
-    subprocess.run(['pdflatex', 'experiment1.tex'])
+    subprocess.run(['pdflatex', 'experiment2.tex'])
 
 if __name__ == "__main__":
 

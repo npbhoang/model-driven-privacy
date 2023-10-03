@@ -1,11 +1,11 @@
 {
-  "personalData": [ "User", "Follow" ],
+  "personalData": [ "MiniTwitUser" ],
   "purposes": [
     {
       "name": "DisplayPublicTimeline",
       "endpoints": [
         {
-          "class": "User",
+          "class": "MiniTwitUser",
           "met": "public_timeline"
         }
       ],
@@ -32,11 +32,11 @@
       "action": "read",
       "resources": [
         {
-          "class": "User",
+          "class": "MiniTwitUser",
           "attribute": "gender"
         },
         {
-          "class": "User",
+          "class": "MiniTwitUser",
           "attribute": "age"
         }
       ],
@@ -50,7 +50,7 @@
       "action": "read",
       "resources": [
         {
-          "class": "User",
+          "class": "MiniTwitUser",
           "ends": "follows"
         }
       ],

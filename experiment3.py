@@ -16,4 +16,4 @@ plt.ylabel("Performance (s)")
 plt.legend()
 
 # Show the graph
-plt.savefig('experiment3.pdf')
+plt.savefig('experiment3b.pdf')

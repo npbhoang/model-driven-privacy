@@ -145,7 +145,7 @@ namespace {{project}}.Areas.Identity.Pages.Account
                     data.owner = user;
                     {%- endif %}
                     userClassObject.user = user;
-                    _context.Researcher.Add(userClassObject);
+                    _context.{{ security.userClass }}.Add(userClassObject);
                     await _context.SaveChangesAsync();
 
                     var userId = await _userManager.GetUserIdAsync(user);

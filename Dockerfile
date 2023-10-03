@@ -16,7 +16,10 @@ COPY experiment3.py /app/
 COPY requirements2.txt /app/
 COPY requirements3.txt /app/
 COPY template.tex /app/
-COPY experiments.sh /app/
+COPY hipaa-server.sh /app/
+COPY hipaa-client.sh /app/
+COPY experiment2.sh /app/
+COPY experiment3.sh /app/
 
 # Install Python dependencies
 RUN apt-get update -y
@@ -32,5 +35,14 @@ RUN chmod +x /app/prototypes/cs_generator/scripts/run.sh
 RUN sed -i -e 's/\r$//' /app/prototypes/py_generator/scripts/run.sh
 RUN chmod +x /app/prototypes/py_generator/scripts/run.sh
 
-RUN sed -i -e 's/\r$//' /app/experiments.sh
-RUN chmod +x /app/experiments.sh
+RUN sed -i -e 's/\r$//' /app/experiment2.sh
+RUN chmod +x /app/experiment2.sh
+
+RUN sed -i -e 's/\r$//' /app/hipaa-server.sh
+RUN chmod +x /app/hipaa-server.sh
+
+RUN sed -i -e 's/\r$//' /app/hipaa-client.sh
+RUN chmod +x /app/hipaa-client.sh
+
+RUN sed -i -e 's/\r$//' /app/experiment3.sh
+RUN chmod +x /app/experiment3.sh

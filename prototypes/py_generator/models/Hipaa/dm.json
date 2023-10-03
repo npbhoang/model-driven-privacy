@@ -158,12 +158,12 @@
 		"ends": [
 			{
 				"name": "individual",
-				"target": "Individual",
+				"target": "individual",
 				"mult": "*"
 			},
 			{
 				"name": "address",
-				"target": "Address",
+				"target": "address",
 				"mult": "1"
 			}
 		]
@@ -249,12 +249,12 @@
 		"ends": [
 			{
 				"name": "individual",
-				"target": "Individual",
+				"target": "individual",
 				"mult": "1"
 			},
 			{
 				"name": "diagnosis",
-				"target": "Diagnosis",
+				"target": "diagnosis",
 				"mult": "*"
 			}
 		]

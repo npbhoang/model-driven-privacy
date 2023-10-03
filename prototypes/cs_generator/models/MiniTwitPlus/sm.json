@@ -1,11 +1,11 @@
 {
-  "userClass": "User",
+  "userClass": "MiniTwitUser",
   "roles": [
     {
       "name": "RegUser"
     }
   ],
-  "defaultRole":  "RegUser",
+  "defaultRole": "RegUser",
   "policy": [
     {
       "role": "RegUser",
@@ -46,7 +46,7 @@
       "role": "RegUser",
       "action": "add",
       "resource": {
-        "class": "User",
+        "class": "MiniTwitUser",
         "ends": "follows"
       },
       "auth": "true"
@@ -55,7 +55,7 @@
       "role": "RegUser",
       "action": "add",
       "resource": {
-        "class": "User",
+        "class": "MiniTwitUser",
         "ends": "followers"
       },
       "auth": "true"
@@ -64,7 +64,7 @@
       "role": "RegUser",
       "action": "remove",
       "resource": {
-        "class": "User",
+        "class": "MiniTwitUser",
         "ends": "follows"
       },
       "auth": "true"
@@ -73,7 +73,7 @@
       "role": "RegUser",
       "action": "remove",
       "resource": {
-        "class": "User",
+        "class": "MiniTwitUser",
         "ends": "followers"
       },
       "auth": "true"
@@ -109,7 +109,7 @@
       "role": "RegUser",
       "action": "read",
       "resource": {
-        "class": "User",
+        "class": "MiniTwitUser",
         "ends": "follows"
       },
       "auth": "true"
